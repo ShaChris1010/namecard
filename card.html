@@ -52,7 +52,7 @@ body::after{ /* 緩慢流動的紙面光 */
 @keyframes draw{to{transform:scaleX(1)}}
 
 .head{position:relative;padding:22px 0 0}
-.name{font-family:var(--display);font-weight:900;font-size:clamp(46px,15vw,96px);line-height:.9;letter-spacing:-.025em;padding-right:44px}
+.name{font-family:var(--display);font-weight:900;font-size:clamp(44px,14vw,78px);line-height:.9;letter-spacing:-.025em;padding-right:44px}
 .name .ln{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
 .name .ln span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
 .name .ln:nth-child(1) span{animation-delay:.25s}
@@ -63,14 +63,18 @@ body::after{ /* 緩慢流動的紙面光 */
 .zh::after{content:"";display:block;width:3px;height:26px;background:var(--accent);margin:10px auto 0}
 @keyframes fade{to{opacity:1}}
 
-.role{margin-top:16px;opacity:0;transform:translateY(8px);animation:rise .9s .7s var(--ease) forwards}
+.role{display:flex;align-items:center;gap:14px;margin-top:16px;opacity:0;transform:translateY(8px);animation:rise .9s .7s var(--ease) forwards}
+.role .av{flex:none;width:62px;height:62px;border-radius:50%;padding:3px;border:1px solid var(--ink);
+  background:var(--paper);animation:float 6s 2s ease-in-out infinite}
+.role .av img{display:block;width:100%;height:100%;border-radius:50%}
+@keyframes float{50%{transform:translateY(-3px) rotate(-2deg)}}
 .role .t{font-family:var(--display);font-style:italic;font-size:clamp(17px,4.6vw,22px);line-height:1.3}
 .role .t i{color:var(--accent);font-style:normal;padding:0 .25em}
 .role .h{margin-top:6px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);line-height:1.6}
 @keyframes rise{to{opacity:1;transform:none}}
 
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:18px 0 10px}
-.frame{position:relative;width:min(100%,62vh,420px);aspect-ratio:1;padding:11%;
+.frame{position:relative;width:min(100%,calc(100svh - 400px),420px);min-width:200px;aspect-ratio:1;padding:11%;
   opacity:0;transform:scale(.96);animation:pop 1s .9s var(--ease) forwards}
 @keyframes pop{to{opacity:1;transform:none}}
 .corner{position:absolute;width:22px;height:22px;border:0 solid var(--ink)}
@@ -113,8 +117,11 @@ body::after{ /* 緩慢流動的紙面光 */
     <h1 class="name"><span class="ln"><span>Kun&#8209;Rong</span></span><span class="ln"><span>Li</span></span></h1>
     <div class="zh" aria-hidden="true">李昆融</div>
     <div class="role">
+      <span class="av"><img src="avatar.png" alt="Kun-Rong Li avatar" width="56" height="56"></span>
+      <div>
       <p class="t">Nurse Practitioner<i>&amp;</i>Informatics Nurse</p>
       <p class="h">China Medical University<br>Beigang Hospital</p>
+      </div>
     </div>
   </header>
 
